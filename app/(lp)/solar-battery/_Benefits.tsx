@@ -148,10 +148,10 @@ const __itemsTrust = [
     icon: ShieldCheck,
     classValue: 'text-[34px] leading-none sm:text-[38px]',
     label: '安心の保証・サポート',
-    note: '充実のアフターサポート',
+    note: '対面でのサポートを大切にしています',
     prefix: '最長',
     suffix: '年保証',
-    value: '20',
+    value: '35',
   },
 ] as const
 
