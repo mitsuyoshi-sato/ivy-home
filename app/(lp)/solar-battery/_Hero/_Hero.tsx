@@ -41,7 +41,7 @@ export const _Hero = () => {
         <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
           <a
             className="group inline-flex min-h-14 items-center justify-center whitespace-nowrap rounded-md border border-ivy8 bg-ivy8 px-4 py-3 text-xs font-bold text-white shadow-lg transition-colors hover:bg-ivy7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6 sm:flex-1"
-            href="#simulation"
+            href="#contact"
           >
             <Calculator aria-hidden="true" className="mr-2 size-4" />
             シミュレーション・お見積もりはこちら
@@ -70,18 +70,18 @@ export const _Hero = () => {
 
 const __itemsFeature = [
   {
-    description: '自宅でクリーンな電気を\nつくり電気代を削減',
+    description: '太陽の光で、暮らしに使う\n電気を自宅でつくる',
     icon: '/images/lp/solar-battery/solar-power.svg',
     title: '電気をつくる\n太陽光発電',
   },
   {
-    description: '余った電気をためて\n夜間や停電時に活用',
-    icon: '/images/lp/solar-battery/battery-storage.svg',
-    title: '電気をためる\n蓄電池',
-  },
-  {
-    description: '昼間につくった電気を\n夜間や停電時に活用',
+    description: '発電した電気を自宅で使い\n毎月の電気代を抑える',
     icon: '/images/lp/solar-battery/light-bulb.svg',
     title: '電気を使う\n自家消費',
+  },
+  {
+    description: '昼間に余った電気をためて\n夜間や停電時に使う',
+    icon: '/images/lp/solar-battery/battery-storage.svg',
+    title: '電気をためる\n蓄電池',
   },
 ] as const
