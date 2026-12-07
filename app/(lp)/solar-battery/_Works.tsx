@@ -2,7 +2,7 @@ import { ArrowRight, Image as ImageIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { _RevealItems } from './components/_RevealItems'
-import { data, isWorksPublished } from './works'
+import { data, isWorksPublished, isWorksSample } from './works'
 
 export const _Works = () => {
   return (
@@ -18,6 +18,11 @@ export const _Works = () => {
           <h2 className="mt-2 text-2xl font-semibold tracking-[0.08em] sm:text-3xl">
             施工事例
           </h2>
+          {isWorksSample && (
+            <p className="mt-3 inline-flex rounded-full border border-[#9aa76a]/50 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#c7d09f]">
+              開発環境用サンプル
+            </p>
+          )}
         </div>
 
         {!isWorksPublished && (
@@ -73,7 +78,7 @@ export const _Works = () => {
                     {w.overview.customer && <>{w.overview.customer}・</>}
                     {w.overview.area}
                   </p>
-                  <h3 className="mt-2 text-base font-semibold leading-relaxed sm:text-lg">
+                  <h3 className="mt-2 line-clamp-2 text-base font-semibold leading-relaxed sm:text-lg">
                     {w.title}
                   </h3>
                   {(w.overview.solar || w.overview.battery) && (

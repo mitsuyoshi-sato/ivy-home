@@ -153,7 +153,7 @@ export const _WorkDetail = (props: { item: Work; heading: 'h1' | 'h2' }) => {
                 <SectionHeading className="text-base font-semibold tracking-wider sm:text-lg">
                   {s.title}
                 </SectionHeading>
-                <p className="mt-3 text-sm leading-7 text-dark6 sm:leading-8">
+                <p className="mt-3 whitespace-pre-line text-sm leading-[1.75] text-dark6">
                   {s.content}
                 </p>
               </div>
