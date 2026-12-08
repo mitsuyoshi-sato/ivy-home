@@ -50,7 +50,7 @@ export const _CampaignSection = () => {
       />
       <div
         ref={refImage}
-        className="relative z-0 -mr-7 mt-9 h-[300px] overflow-hidden rounded-l-2xl bg-black/10 md:h-[500px] md:w-full md:rounded-3xl lg:mr-0 lg:mt-8 xl:ml-24 xl:mr-0 xl:mt-0 xl:w-[1000px] xl:shrink-0 xl:rounded-3xl"
+        className="relative z-0 mr-[max(-28px,-6.5vw)] mt-9 h-[300px] overflow-hidden rounded-l-2xl bg-black/10 md:h-[500px] md:w-full md:rounded-3xl lg:mr-0 lg:mt-8 xl:ml-24 xl:mr-0 xl:mt-0 xl:w-[1000px] xl:shrink-0 xl:rounded-3xl"
         style={{ opacity: 0, transform: 'translateY(80px)' }}
       >
         <img
