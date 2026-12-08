@@ -34,11 +34,8 @@ export const _EnergySteps = () => {
                   {i.number}
                 </span>
                 <div className="pt-1">
-                  <h3 className="flex items-center text-base font-semibold text-dark8 sm:text-lg">
+                  <h3 className="text-base font-semibold text-dark8 sm:text-lg">
                     {i.title}
-                    <span className="ml-2 text-sm font-semibold text-dark8">
-                      {i.label}
-                    </span>
                   </h3>
                   <p className="mt-4 text-xs leading-6 text-dark6 sm:text-sm">
                     {i.description}
@@ -81,28 +78,25 @@ export const _EnergySteps = () => {
 const __itemsStep = [
   {
     alt: '住宅の屋根に設置された太陽光パネル',
-    description: '太陽の光で電気をつくり、家庭内でかしこく使います。',
+    description:
+      '太陽光パネルで発電し、つくった電気をまずは自宅の家電などに使います（自家消費）。',
     image: '/images/lp/solar-battery/solar-panel.webp',
-    label: '(太陽光発電)',
     number: '01',
-    title: 'つくる',
+    title: '太陽光で電気をつくる',
   },
   {
-    alt: '家庭用蓄電池',
-    description:
-      '昼間につくった余剰電力を蓄電池にためて、必要な時間に備えます。',
-    image: '/images/lp/solar-battery/battery.webp',
-    label: '(蓄電池)',
+    alt: '住宅の外壁沿いに設置された家庭用蓄電池',
+    description: '自家消費で使い切れなかった電気は、蓄電池にためます。',
+    image: '/images/lp/solar-battery/battery-optimized.webp',
     number: '02',
-    title: 'ためる',
+    title: '蓄電池にためる',
   },
   {
     alt: '蓄電池にためた電気を夜に使う家族',
     description:
-      '昼間にためた電気を夜の暮らしに使い、電力会社から買う電気を減らします。',
+      '日が沈んだら、蓄電池の電気を使います。ためた電気でまかなえる分は、夜も電力会社から買わずに済みます。',
     image: '/images/lp/solar-battery/smart-energy-living.webp',
-    label: '(自家消費)',
     number: '03',
-    title: 'かしこく使う',
+    title: '夜は、ためた電気が活躍',
   },
 ] as const
