@@ -60,20 +60,21 @@ const __itemsReason = [
     title: '最適なご提案',
   },
   {
-    description: '複雑な補助金の申請も、分かりやすく丁寧にサポートします。',
+    description: '複雑な補助金の申請も、分かりやすく丁寧にサポートいたします。',
     icon: PiggyBank,
     title: '補助金申請サポート',
   },
   {
     description:
-      '愛媛・高知を中心に、地域に根ざした身近な窓口としてご相談に対応します。',
+      '愛媛・高知を中心に、地域に根ざした身近な窓口としてご相談に対応いたします。',
     icon: MapPin,
     title: '地域に根ざした対応',
   },
   {
-    description: '設置後も点検やトラブル対応など、末永くサポートします。',
+    description:
+      '設置後のお困りごとにも、必要に応じて足を運んで対応いたします。',
     icon: Headset,
-    title: '充実のアフターサポート',
+    title: '安心のアフターフォロー',
   },
   {
     description:

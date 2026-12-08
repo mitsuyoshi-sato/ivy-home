@@ -153,7 +153,7 @@ export const _WorkDetail = (props: { item: Work; heading: 'h1' | 'h2' }) => {
                 <SectionHeading className="text-base font-semibold tracking-wider sm:text-lg">
                   {s.title}
                 </SectionHeading>
-                <p className="mt-3 text-sm leading-7 text-dark6 sm:leading-8">
+                <p className="mt-3 whitespace-pre-line text-sm leading-[1.75] text-dark6">
                   {s.content}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export const _WorkDetail = (props: { item: Work; heading: 'h1' | 'h2' }) => {
           </div>
           <Link
             className="group mt-6 inline-flex min-h-12 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white px-6 py-3 text-xs font-semibold text-ivy8 shadow-sm transition-colors hover:bg-[#e8eee2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-0"
-            href="/solar-battery#simulation"
+            href="/solar-battery#contact"
           >
             無料シミュレーションへ
             <ArrowRight

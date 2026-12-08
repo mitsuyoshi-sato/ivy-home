@@ -73,7 +73,7 @@ export const _Works = () => {
                     {w.overview.customer && <>{w.overview.customer}・</>}
                     {w.overview.area}
                   </p>
-                  <h3 className="mt-2 text-base font-semibold leading-relaxed sm:text-lg">
+                  <h3 className="mt-2 line-clamp-2 text-base font-semibold leading-relaxed sm:text-lg">
                     {w.title}
                   </h3>
                   {(w.overview.solar || w.overview.battery) && (

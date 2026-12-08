@@ -310,7 +310,7 @@ export const _ContactForm = () => {
               'min-h-36 py-4 leading-7',
               errors.message && __style.inputError,
             )}
-            placeholder="電気代が高く、蓄電池を検討しています"
+            placeholder="例）他社で取った蓄電池の見積もりが〇〇万円でした。内容に見合う金額か相談したいです。"
             {...register('message')}
           />
           <__ErrorMessage

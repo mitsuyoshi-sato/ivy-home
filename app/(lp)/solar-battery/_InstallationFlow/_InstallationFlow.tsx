@@ -1,11 +1,11 @@
 import {
+  Calculator,
   ChevronDown,
   ChevronRight,
   Ear,
   HardHat,
   HeartHandshake,
   HeartPlus,
-  SearchCheck,
 } from 'lucide-react'
 
 import { _RevealItems } from '../components/_RevealItems'
@@ -85,10 +85,11 @@ const __itemsFlow = [
     title: '無料相談・ヒアリング',
   },
   {
-    description: 'ご自宅を調査し、最適な設備とプランをご提案します。',
-    icon: SearchCheck,
+    description:
+      'ご家庭の状況に合わせて、設備の組み合わせや容量をご提案します。',
+    icon: Calculator,
     number: '02',
-    title: '現地調査・プラン提案',
+    title: 'シミュレーション',
   },
   {
     description: '内容とお見積もりにご納得いただけましたら、ご契約となります。',
@@ -103,9 +104,9 @@ const __itemsFlow = [
     title: '施工・設置',
   },
   {
-    description: '設置後の点検やご相談も、万全の体制でサポートします。',
+    description: '設置後も、必要に応じた対面でのサポートが強みです。',
     icon: HeartPlus,
     number: '05',
-    title: 'アフターサポート',
+    title: 'アフターフォロー',
   },
 ] as const
