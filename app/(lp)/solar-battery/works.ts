@@ -16,7 +16,7 @@ export type Work = {
   outcome: string
 }
 
-const __dataSample: readonly Work[] = [
+export const data: readonly Work[] = [
   {
     slug: 'solar-and-battery',
     number: '01',
@@ -89,6 +89,4 @@ const __dataSample: readonly Work[] = [
   },
 ]
 
-export const isWorksSample = process.env.NODE_ENV === 'development'
-export const data: readonly Work[] = isWorksSample ? __dataSample : []
 export const isWorksPublished = data.length > 0
