@@ -2,6 +2,7 @@ import {
   Check,
   HandCoins,
   MapPin,
+  Plus,
   ShieldCheck,
   TrendingDown,
 } from 'lucide-react'
@@ -58,50 +59,74 @@ export const _Benefits = () => {
             </h2>
           </div>
 
-          <_RevealItems className="mt-10 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
-            <div className="rounded-xl border border-[#ecebe5] bg-white px-6 py-8 text-center shadow-[0_18px_48px_rgba(21,50,35,0.12)] sm:px-10">
-              <p className="text-sm font-semibold text-dark7">
-                年間の電気代削減シミュレーション（例）
+          <_RevealItems className="mt-10 grid gap-5 lg:grid-cols-2 lg:gap-7">
+            <div className="rounded-xl border border-[#ecebe5] bg-white px-4 py-8 text-center shadow-[0_18px_48px_rgba(21,50,35,0.12)] sm:px-6">
+              <p className="text-base font-semibold text-dark7 sm:text-lg">
+                年間シミュレーション例
+                <span className="block text-xs font-normal leading-tight text-dark5 sm:text-sm">
+                  （太陽光4.6kW ＋ 蓄電池10kWh）
+                </span>
               </p>
-              <div className="mt-4">
-                <p className="text-xs text-dark5">導入前の年間電気代</p>
-                <p className="mt-1 text-3xl font-semibold tracking-[0.04em] text-dark8">
-                  <span className="mr-1 text-sm font-normal text-dark5">
-                    約
-                  </span>
-                  286,000
-                  <span className="ml-1 text-sm">円</span>
-                </p>
+              <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 sm:gap-x-5">
+                <div className="justify-self-end">
+                  <p className="text-xs text-dark5">導入前の電気代</p>
+                  <p className="mt-1 whitespace-nowrap text-lg font-semibold text-dark8 sm:text-2xl">
+                    <span className="mr-0.5 text-xs font-normal text-dark5">
+                      約
+                    </span>
+                    341,340
+                    <span className="ml-0.5 text-xs">円 / 年</span>
+                  </p>
+                </div>
+                <TrendingDown
+                  aria-hidden="true"
+                  className="size-5 text-ivy7 sm:size-6"
+                  strokeWidth={2}
+                />
+                <div className="justify-self-start">
+                  <p className="text-xs text-dark5">導入後の電気代</p>
+                  <p className="mt-1 whitespace-nowrap text-lg font-semibold text-dark8 sm:text-2xl">
+                    <span className="mr-0.5 text-xs font-normal text-dark5">
+                      約
+                    </span>
+                    120,000
+                    <span className="ml-0.5 text-xs">円 / 年</span>
+                  </p>
+                </div>
               </div>
+              <p className="mt-3 inline-block rounded-md bg-ivy7/10 px-3 py-1 text-sm font-semibold text-ivy7">
+                約
+                <strong className="text-base font-bold sm:text-lg">
+                  221,340
+                </strong>
+                円を削減
+              </p>
 
-              <TrendingDown
+              <Plus
                 aria-hidden="true"
-                className="mx-auto my-3 size-6 text-ivy7"
-                strokeWidth={2}
+                className="mx-auto mt-4 size-4 text-ivy7"
               />
-
-              <div>
-                <p className="text-xs text-dark5">導入後の年間電気代</p>
-                <p className="mt-1 text-3xl font-semibold tracking-[0.04em] text-dark8">
-                  <span className="mr-1 text-sm font-normal text-dark5">
-                    約
-                  </span>
-                  112,000
-                  <span className="ml-1 text-sm">円</span>
+              <p className="mt-2 inline-block rounded-md bg-ivy7/10 px-3 py-1 text-sm font-semibold text-ivy7">
+                売電収入 約
+                <strong className="text-base font-bold sm:text-lg">
+                  28,416
+                </strong>
+                円
+              </p>
+              <div className="mt-4 rounded-md bg-[#fff4c9]/70 px-3 py-4">
+                <p className="text-sm font-semibold text-dark8 sm:text-base">
+                  年間の経済効果
+                </p>
+                <p className="mt-1 text-sm font-semibold text-dark8 sm:text-base">
+                  約<strong className="mx-1 text-3xl">249,756</strong>円
                 </p>
               </div>
-
-              <p className="mt-3 rounded-md bg-[#fff4c9]/70 px-4 py-3 text-sm font-semibold text-dark8 sm:text-base">
-                年間 約
-                <strong className="mx-1 text-2xl font-semibold">174,000</strong>
-                円の削減に！
-              </p>
-              <p className="mt-3 text-[10px] leading-relaxed text-dark4">
-                ※4人家族・戸建て・オール電化の一般的なケース
+              <p className="mt-3 text-left text-[10px] leading-relaxed text-dark4">
+                ※表示金額はシミュレーションの一例です。地域の日照時間や屋根の向きなどによって結果は異なります。
               </p>
             </div>
 
-            <ul className="overflow-hidden rounded-xl border border-[#ecebe5] bg-white shadow-[0_18px_48px_rgba(21,50,35,0.12)]">
+            <ul className="grid auto-rows-fr overflow-hidden rounded-xl border border-[#ecebe5] bg-white shadow-[0_18px_48px_rgba(21,50,35,0.12)]">
               {__itemsBenefit.map((i) => (
                 <li
                   key={i}
@@ -157,7 +182,8 @@ const __itemsTrust = [
 
 const __itemsBenefit = [
   '電気を自宅でつくるから、電気代が大幅に削減',
+  '昼につくった電気を蓄電池にためて、夜にも活用',
   '停電時も電気が使えて安心',
-  '売電・節約のダブル効果で家計にゆとり',
+  '売電収入が家計費のプラスに',
   '環境にやさしい暮らしで、未来に貢献',
 ] as const
