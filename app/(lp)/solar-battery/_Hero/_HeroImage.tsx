@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react'
 
 import { motion } from '@/app/motion'
 
+import styles from './_Hero.module.css'
+
 export const _HeroImage = () => {
   const refArea = useRef<HTMLDivElement>(null)
   const refImgLight = useRef<HTMLImageElement>(null)
@@ -13,7 +15,11 @@ export const _HeroImage = () => {
     const i = refImgLight.current
     let frameId: number | null = null
 
-    if (a && i) {
+    if (
+      a &&
+      i &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       const updateOpacity = () => {
         const rect = a.getBoundingClientRect()
         const visibleHeight = Math.max(
@@ -39,8 +45,6 @@ export const _HeroImage = () => {
           frameId = requestAnimationFrame(updateOpacity)
         }
       }
-      motion.to(i, 2, 'out', { opacity: 1 })
-
       window.addEventListener('scroll', handleScroll, {
         passive: true,
       })
@@ -67,25 +71,28 @@ export const _HeroImage = () => {
       <figure className="absolute inset-0 overflow-hidden">
         <img
           alt="太陽光パネルと蓄電池を備えた住宅"
-          className="absolute inset-0 size-full object-cover object-center"
+          className={`${styles.houseImage} absolute inset-0 size-full object-cover object-center`}
           decoding="async"
           fetchPriority="high"
           height="1086"
           src="/images/lp/solar-battery/house-dark.webp"
           width="1448"
         />
-        <img
-          ref={refImgLight}
-          style={{ opacity: 0 }}
-          alt=""
+        <div
           aria-hidden="true"
-          className="absolute inset-0 size-full object-cover object-center"
-          decoding="async"
-          fetchPriority="high"
-          height="1086"
-          src="/images/lp/solar-battery/house-light.webp"
-          width="1448"
-        />
+          className={`${styles.houseLight} absolute inset-0`}
+        >
+          <img
+            ref={refImgLight}
+            alt=""
+            className={`${styles.houseImage} absolute inset-0 size-full object-cover object-center`}
+            decoding="async"
+            fetchPriority="high"
+            height="1086"
+            src="/images/lp/solar-battery/house-light.webp"
+            width="1448"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-[#f8f9f5] to-transparent xl:block"

@@ -1,0 +1,33 @@
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: reveal 600ms ease-out backwards;
+  }
+
+  .houseLight {
+    animation: reveal 1400ms ease-out 700ms backwards;
+  }
+
+  .houseImage {
+    animation: settle 700ms ease-out backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.05);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
