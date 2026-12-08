@@ -177,7 +177,7 @@ export const _Header = () => {
             ))}
             <a
               className="backdrop-blur-xs whitespace-nowrap rounded-md border border-ivy8 bg-ivy8/90 px-5 py-4 text-[11px] font-semibold tracking-[0.02em] text-white shadow-sm transition-colors hover:bg-ivy8/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6 2xl:px-6 2xl:text-xs"
-              href="#contact"
+              href="/solar-battery#contact"
             >
               無料相談・シミュレーション
             </a>
@@ -223,7 +223,7 @@ export const _Header = () => {
             </div>
             <a
               className="mt-5 flex min-h-12 items-center justify-center rounded-lg bg-ivy8 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ivy7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6"
-              href="#contact"
+              href="/solar-battery#contact"
               onClick={onMenuClose}
             >
               無料相談・シミュレーション
