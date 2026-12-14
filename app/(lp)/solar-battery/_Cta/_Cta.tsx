@@ -38,14 +38,14 @@ export const _Cta = () => {
               </p>
               <a
                 className="inline-flex items-center text-dark8 transition-colors hover:text-ivy7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6"
-                href="tel:0899076504"
+                href="tel:09076297452"
               >
                 <Phone aria-hidden="true" className="mr-3 size-5" />
                 <span className="mr-3 text-xs font-semibold sm:text-sm">
                   お電話でのお問い合わせ
                 </span>
                 <span className="text-2xl font-semibold tracking-wider sm:text-3xl">
-                  089-907-6504
+                  090-7629-7452
                 </span>
               </a>
               <p className="mt-3 pl-8 text-xs text-dark5 sm:text-sm">
