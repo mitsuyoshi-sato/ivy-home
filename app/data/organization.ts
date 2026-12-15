@@ -2,6 +2,9 @@ export const idOrganization = 'https://www.ivyho.me/#organization'
 
 export const nameOrganization = '株式会社アイビーホーム'
 
+export const descriptionOrganization =
+  '「住まいから、暮らしを豊かに。」株式会社アイビーホームは愛媛県松山市を拠点に、愛媛・高知で太陽光発電・蓄電池・エコキュートを手がけています。'
+
 export const telephoneDisplayOrganization = '089-907-6504'
 
 export const telephoneHrefOrganization = 'tel:+81899076504'

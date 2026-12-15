@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 
 import { serializeJsonLd } from '@/app/data/jsonLd'
-import { dataOrganization } from '@/app/data/organization'
+import {
+  dataOrganization,
+  descriptionOrganization,
+} from '@/app/data/organization'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { Hero } from '@/components/Hero'
 
@@ -12,11 +15,11 @@ import { _PhilosophySection } from './_PhilosophySection'
 export const metadata: Metadata = {
   title: '会社情報',
   description:
-    'お客様の明日の暮らしを支える株式会社アイビーホーム(愛媛県)。企業理念や取り組みをわかりやすくご紹介します。',
+    '愛媛・高知に根ざす株式会社アイビーホームの会社情報です。社名に込めた思い、社長メッセージ、会社概要をご紹介します。',
   openGraph: {
     title: '会社情報 / 株式会社アイビーホーム | 愛媛県',
     description:
-      'お客様の明日の暮らしを支える株式会社アイビーホーム(愛媛県)。企業理念や取り組みをわかりやすくご紹介します。',
+      '愛媛・高知に根ざす株式会社アイビーホームの会社情報です。社名に込めた思い、社長メッセージ、会社概要をご紹介します。',
     images: {
       url: '/images/website/ivy-home.svg',
     },
@@ -54,8 +57,7 @@ export default function Company() {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd({
             ...dataOrganization,
-            description:
-              '愛媛県の太陽光パネル・蓄電池・エコキュート・シロアリ対策・リフォーム。「未来の暮らしを、つくる。」をテーマに、お客様の快適で安心な毎日を、エコで安全な住まいとともにサポートします。',
+            description: descriptionOrganization,
             image: 'https://www.ivyho.me/images/website/ivy-home.png',
             foundingDate: '2025-10',
             founder: {

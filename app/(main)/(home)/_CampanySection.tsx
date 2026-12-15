@@ -43,10 +43,10 @@ export const _CampaignSection = () => {
         button={{ href: '/company', text: '会社情報をみる' }}
         className="lg:w-full xl:w-[380px] xl:shrink-0"
         description={
-          '私たちが大切にしているのは、誠実にお客様と向き合うこと。\n快適な暮らしから生まれる 笑顔や思い出 が、私たちの原点です。'
+          '電気代のこと、給湯器のこと。住まいの小さな困りごとから、私たちにご相談ください。\nご家族の暮らしに合う方法を一緒に考えます。'
         }
-        subtitle="Campany"
-        title="アイビーホームの強み"
+        subtitle="Company"
+        title="私たちについて"
       />
       <div
         ref={refImage}

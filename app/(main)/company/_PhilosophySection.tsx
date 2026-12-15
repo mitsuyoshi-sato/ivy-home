@@ -69,8 +69,10 @@ export const _PhilosophySection = () => {
             className="w-60 sm:w-[300px]"
             src="/images/website/ivy-home.svg"
           />
-          <h2 className="text-2xl font-bold leading-relaxed sm:text-4xl">
-            未来の暮らしを、つくる。
+          <h2 className="text-center text-2xl font-bold leading-relaxed sm:text-4xl">
+            住まいから、
+            <br className="sm:hidden" />
+            暮らしを豊かに。
           </h2>
         </div>
         <div className="mt-8 text-center text-sm leading-6 text-dark7 sm:text-base xl:mt-0 xl:text-left">
