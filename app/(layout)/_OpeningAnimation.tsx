@@ -28,13 +28,12 @@ export default function _OpeningAnimation({
 
     const frame = requestAnimationFrame(() => {
       drop.style.animation = 'drop 2s ease-in'
-      timer = window.setTimeout(shakeLeaf, 1000)
+      timer = window.setTimeout(shakeLeaf, 900)
     })
 
     let timer: number
     function shakeLeaf() {
-      drop.style.animation = 'none'
-      leaf.style.animation = 'shake 0.4s ease-in-out forwards'
+      leaf.style.animation = 'shake 0.3s ease-in-out forwards'
       timer = window.setTimeout(moveLogo, 800)
     }
 
@@ -101,14 +100,11 @@ export default function _OpeningAnimation({
           0% {
             transform: rotate(0deg);
           }
-          25% {
-            transform: rotate(12deg);
+          33.33% {
+            transform: rotate(10deg);
           }
-          50% {
-            transform: rotate(-12deg);
-          }
-          75% {
-            transform: rotate(12deg);
+          66.67% {
+            transform: rotate(-10deg);
           }
           100% {
             transform: rotate(0deg);
