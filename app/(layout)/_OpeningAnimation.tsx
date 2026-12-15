@@ -102,13 +102,13 @@ export default function _OpeningAnimation({
             transform: rotate(0deg);
           }
           25% {
-            transform: rotate(15deg);
+            transform: rotate(12deg);
           }
           50% {
-            transform: rotate(-15deg);
+            transform: rotate(-12deg);
           }
           75% {
-            transform: rotate(15deg);
+            transform: rotate(12deg);
           }
           100% {
             transform: rotate(0deg);
