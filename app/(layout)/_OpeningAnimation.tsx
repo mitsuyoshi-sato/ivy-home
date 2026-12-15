@@ -28,14 +28,14 @@ export default function _OpeningAnimation({
 
     const frame = requestAnimationFrame(() => {
       drop.style.animation = 'drop 2s ease-in'
-      timer = window.setTimeout(shakeLeaf, 1500)
+      timer = window.setTimeout(shakeLeaf, 1000)
     })
 
     let timer: number
     function shakeLeaf() {
       drop.style.animation = 'none'
       leaf.style.animation = 'shake 0.4s ease-in-out'
-      timer = window.setTimeout(moveLogo, 1000)
+      timer = window.setTimeout(moveLogo, 800)
     }
 
     function moveLogo() {
