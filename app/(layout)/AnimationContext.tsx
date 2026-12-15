@@ -1,10 +1,11 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { createContext, useContext, useRef } from 'react'
+import { createContext, useContext, useState } from 'react'
 
 type AnimationContextType = {
-  refOpeningAnimation: React.RefObject<boolean>
+  heroReady: boolean
+  setHeroReady: (ready: boolean) => void
 }
 
 const AnimationContext = createContext<AnimationContextType | undefined>(
@@ -12,12 +13,13 @@ const AnimationContext = createContext<AnimationContextType | undefined>(
 )
 
 export const AnimationProvider = (props: { children: ReactNode }) => {
-  const refOpeningAnimation = useRef(false)
+  const [heroReady, setHeroReady] = useState(false)
 
   return (
     <AnimationContext.Provider
       value={{
-        refOpeningAnimation,
+        heroReady,
+        setHeroReady,
       }}
     >
       {props.children}

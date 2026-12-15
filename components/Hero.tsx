@@ -17,7 +17,7 @@ export const Hero = (props: {
   overlayOpacity?: string
   video?: { src: string; alt: string; playbackRate?: number }
 }) => {
-  const { refOpeningAnimation } = useAnimation()
+  const { heroReady } = useAnimation()
   const refImage = useRef<HTMLDivElement>(null)
   const refText = useRef<HTMLHeadingElement>(null)
   const refDescription = useRef<HTMLParagraphElement>(null)
@@ -33,66 +33,50 @@ export const Hero = (props: {
   }, [props.video?.playbackRate])
 
   useEffect(() => {
-    let observer: IntersectionObserver | null = null
-    let stateUnmounted = false
+    const video = refVideo.current
+    if (!heroReady || !video) return
 
-    ;(async () => {
-      const v = refVideo.current
-
-      if (v) {
-        if (!refOpeningAnimation.current) {
-          await motion.delay(3.5)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play()
+        } else {
+          video.pause()
         }
-
-        if (!stateUnmounted) {
-          observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  void refVideo.current?.play()
-                } else {
-                  refVideo.current?.pause()
-                }
-              })
-            },
-            { threshold: 0.2 },
-          )
-          observer.observe(v)
-        }
-      }
-    })()
-
-    return () => {
-      stateUnmounted = true
-      observer?.disconnect()
-    }
-  }, [refOpeningAnimation])
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [heroReady])
 
   useEffect(() => {
+    if (!heroReady) return
+    let cancelled = false
     ;(async () => {
       const i = refImage.current
       const t = refText.current
       const d = refDescription.current
       const s = refSubtitle.current
       if (i && t && d && s) {
-        if (!refOpeningAnimation.current) {
-          await motion.delay(3.5)
-        }
         motion.to(i, 1.5, 'out', {
           opacity: 1,
           scale: 1,
         })
         await motion.delay(0.2)
+        if (cancelled) return
         motion.to(t, 2, 'out', {
           opacity: 1,
           translateY: '0px',
         })
         await motion.delay(0.5)
+        if (cancelled) return
         motion.to(s, 2, 'out', {
           opacity: 1,
           translateY: '0px',
         })
         await motion.delay(0.5)
+        if (cancelled) return
         motion.to(d, 2, 'out', {
           opacity: 1,
           translateY: '0px',
@@ -100,7 +84,10 @@ export const Hero = (props: {
         setIsAnimetionEnd(true)
       }
     })()
-  }, [refOpeningAnimation])
+    return () => {
+      cancelled = true
+    }
+  }, [heroReady])
 
   useEffectAsync(async () => {
     const v = refVideo.current
