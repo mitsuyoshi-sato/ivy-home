@@ -38,12 +38,17 @@ const Page = async () => {
       />
       <Hero
         overlayHidden
-        description="株式会社アイビーホームは、愛媛県松山市を拠点に、太陽光・蓄電池・リフォームを手がけています。"
+        description="愛媛・高知に根ざし、太陽光発電・蓄電池・エコキュートを手がけています。"
         image={{
           src: '/home-poster.jpg',
           alt: '屋根にソーラーパネルを設置している住宅',
         }}
-        title="未来の暮らしを、つくる。"
+        title={
+          <>
+            <span className="block">住まいから、</span>
+            <span className="block">暮らしを豊かに。</span>
+          </>
+        }
         video={{
           src: '/videos/home-hero.mp4',
           alt: '屋根にソーラーパネルを設置している住宅',
