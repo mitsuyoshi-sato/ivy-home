@@ -2,6 +2,7 @@
 import { useRef } from 'react'
 
 import { Icon } from '@/components/ui/Icon'
+import { LogoText } from '@/components/ui/LogoText'
 
 import { Hamburger } from './Hamburger'
 import { Nav } from './Nav'
@@ -27,13 +28,7 @@ export const Header = (props: {
         />
         <div className="flex w-full items-center justify-between pl-6">
           <div className="relative w-[110px] translate-y-[2px]">
-            <div>
-              <img
-                alt="株式会社アイビーホーム"
-                className="w-full"
-                src="/images/website/logo-text.svg"
-              />
-            </div>
+            <LogoText label="株式会社アイビーホーム" />
             <Icon
               className="absolute left-[-9.9px] top-[-12.4355px]"
               fill="#86EFAC"

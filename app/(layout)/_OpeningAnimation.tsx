@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import { Icon } from '@/components/ui/Icon'
+import { LogoText } from '@/components/ui/LogoText'
 
 import { motion } from '../motion'
 import { useAnimation } from './AnimationContext'
@@ -12,40 +13,58 @@ export default function _OpeningAnimation({
 }: {
   children: React.ReactNode
 }) {
-  const { refOpeningAnimation } = useAnimation()
+  const { setHeroReady } = useAnimation()
   const refContainer = useRef<HTMLDivElement>(null)
   const refDrop = useRef<SVGSVGElement>(null)
   const refLeaf = useRef<SVGSVGElement>(null)
   const refLogo = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    ;(async () => {
-      const d = refDrop.current
-      const l = refLeaf.current
-      const logo = refLogo.current
-      const c = refContainer.current
+    const drop = refDrop.current
+    const leaf = refLeaf.current
+    const logo = refLogo.current
+    const container = refContainer.current
+    if (!drop || !leaf || !logo || !container) return
 
-      if (d && l && logo && c) {
-        await motion.delay(1.5)
-        motion.set(d, { animation: 'none' })
-        motion.set(l, { animation: 'shake 0.4s ease-in-out' })
-        await motion.delay(1)
-        motion.to(logo, 1.5, 'out', {
-          translateX: `${112 - window.innerWidth / 2}px`,
-          translateY: `${49 - window.innerHeight / 2}px`,
-          scale: 0.55,
-          transformOrigin: 'center center',
-        })
-        await motion.delay(1.3)
-        motion.to(c, 1.3, 'out', { opacity: 0 })
-        motion.set(c, { pointerEvents: 'none' })
-        await motion.delay(1.3)
-        motion.set(c, { display: 'none' })
-        motion.set(l, { display: 'none' })
-        refOpeningAnimation.current = true
-      }
-    })()
-  }, [])
+    const frame = requestAnimationFrame(() => {
+      drop.style.animation = 'drop 2s ease-in'
+      timer = window.setTimeout(shakeLeaf, 1500)
+    })
+
+    let timer: number
+    function shakeLeaf() {
+      drop.style.animation = 'none'
+      leaf.style.animation = 'shake 0.4s ease-in-out'
+      timer = window.setTimeout(moveLogo, 1000)
+    }
+
+    function moveLogo() {
+      motion.to(logo, 1.5, 'out', {
+        translateX: `${112 - window.innerWidth / 2}px`,
+        translateY: `${49 - window.innerHeight / 2}px`,
+        scale: 0.55,
+        transformOrigin: 'center center',
+      })
+      // Start the Hero 300ms before the opening fades, as in the original sequence.
+      timer = window.setTimeout(() => {
+        setHeroReady(true)
+        timer = window.setTimeout(fadeOut, 300)
+      }, 1000)
+    }
+
+    function fadeOut() {
+      motion.to(container, 1.3, 'out', { opacity: 0 })
+      motion.set(container, { pointerEvents: 'none' })
+      timer = window.setTimeout(() => {
+        motion.set(container, { display: 'none' })
+      }, 1300)
+    }
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [setHeroReady])
   return (
     <>
       <div
@@ -53,13 +72,7 @@ export default function _OpeningAnimation({
         className="fixed inset-0 z-50 flex items-center justify-center bg-white transition-opacity duration-500"
       >
         <div ref={refLogo} className="relative w-[200px]">
-          <div>
-            <img
-              alt="アイビーホームのロゴ"
-              className="w-full"
-              src="/images/website/logo-text.svg"
-            />
-          </div>
+          <LogoText label="アイビーホームのロゴ" />
           <Icon
             ref={refLeaf}
             className="absolute left-[-18px] top-[-21.61px]"
@@ -77,8 +90,6 @@ export default function _OpeningAnimation({
             name="droplet"
             stroke="#0ea5e9"
             style={{
-              animation: 'drop 2s ease-in infinite',
-              animationDelay: `0s`,
               opacity: 0,
             }}
           />
@@ -101,21 +112,6 @@ export default function _OpeningAnimation({
           }
           100% {
             transform: rotate(0deg);
-          }
-        }
-
-        @keyframes zoomOut {
-          0% {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-          }
-          60% {
-            transform: scale(2.5) translateY(-10%);
-            opacity: 1;
-          }
-          100% {
-            transform: scale(4) translateY(-50%);
-            opacity: 0;
           }
         }
 

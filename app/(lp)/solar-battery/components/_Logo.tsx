@@ -1,6 +1,8 @@
 import { Leaf } from 'lucide-react'
 import Link from 'next/link'
 
+import { LogoText } from '@/components/ui/LogoText'
+
 export const _Logo = (props: { inverted?: boolean; onClick?: () => void }) => {
   return (
     <Link
@@ -10,16 +12,10 @@ export const _Logo = (props: { inverted?: boolean; onClick?: () => void }) => {
       onClick={props.onClick}
     >
       <span className="relative block w-[118px] sm:w-[132px]">
-        <img
-          alt="IVY HOME"
-          className={`h-auto w-full ${props.inverted ? 'brightness-0 invert' : ''}`}
-          height="21"
-          src="/images/website/logo-text.svg"
-          width="107"
-        />
+        <LogoText inverted={props.inverted} label="IVY HOME" />
         <Leaf
           aria-hidden="true"
-          className="absolute -left-[11px] -top-[12px] size-6"
+          className="absolute left-[-11px] top-[-12px] size-6"
           fill="#86efac"
           stroke="#166534"
         />
