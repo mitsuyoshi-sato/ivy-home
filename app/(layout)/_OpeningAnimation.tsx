@@ -34,7 +34,7 @@ export default function _OpeningAnimation({
     let timer: number
     function shakeLeaf() {
       drop.style.animation = 'none'
-      leaf.style.animation = 'shake 0.4s ease-in-out'
+      leaf.style.animation = 'shake 0.4s ease-in-out forwards'
       timer = window.setTimeout(moveLogo, 800)
     }
 
