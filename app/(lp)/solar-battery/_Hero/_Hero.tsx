@@ -9,12 +9,12 @@ export const _Hero = () => {
       className={`${styles.intro} mx-auto grid min-h-[720px] w-full max-w-[1600px] bg-[#f8f9f5] xl:grid-cols-[44%_56%]`}
     >
       <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-28 sm:px-8 lg:px-10 lg:pb-16 lg:pt-32 xl:pl-[max(40px,calc((100vw-1440px)/2+40px))]">
-        <h1 className="font-serif text-[32px] font-medium leading-[1.45] tracking-[0.06em] text-dark8 sm:text-5xl xl:text-[48px]">
-          <span className="block">電気を、</span>
-          <span className="block whitespace-nowrap">もっとかしこく使う。</span>
+        <h1 className="font-serif text-[32px] font-medium leading-[1.45] tracking-[0.06em] text-dark8 sm:text-5xl xl:text-[48px] xl:leading-[1.48]">
+          <span className="block">愛媛・高知の</span>
+          <span className="block whitespace-nowrap">暮らしに寄り添う。</span>
         </h1>
         <p className="mt-5 text-sm font-bold leading-relaxed text-ivy7 sm:text-base">
-          太陽光・蓄電池で、これからの電気代をもっと自由に。
+          太陽光・蓄電池で、電気代をもっとかしこく。
         </p>
 
         <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-6">
@@ -33,9 +33,6 @@ export const _Hero = () => {
               />
               <p className="mt-3 whitespace-pre-line text-xs font-bold leading-relaxed text-dark8 sm:text-sm">
                 {f.title}
-              </p>
-              <p className="mt-1 whitespace-pre-line text-[10px] leading-4 text-dark5 sm:text-xs sm:leading-5">
-                {f.description}
               </p>
             </div>
           ))}
@@ -73,17 +70,14 @@ export const _Hero = () => {
 
 const __itemsFeature = [
   {
-    description: '太陽の光で、暮らしに使う\n電気を自宅でつくる',
     icon: '/images/lp/solar-battery/solar-power.svg',
     title: '電気をつくる\n太陽光発電',
   },
   {
-    description: '発電した電気を自宅で使い\n毎月の電気代を抑える',
     icon: '/images/lp/solar-battery/light-bulb.svg',
     title: '電気を使う\n自家消費',
   },
   {
-    description: '昼間に余った電気をためて\n夜間や停電時に使う',
     icon: '/images/lp/solar-battery/battery-storage.svg',
     title: '電気をためる\n蓄電池',
   },

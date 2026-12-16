@@ -3,6 +3,8 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Inter, Noto_Sans_JP } from 'next/font/google'
 
+import { descriptionOrganization } from '@/app/data/organization'
+
 const inter = Inter({
   display: 'swap',
   style: ['normal'],
@@ -25,8 +27,7 @@ export const metadata: Metadata = {
     default: '愛媛県松山市の太陽光・蓄電池・リフォーム｜株式会社アイビーホーム',
     template: '%s | 株式会社アイビーホーム | 愛媛県',
   },
-  description:
-    '愛媛県の太陽光パネル・蓄電池・エコキュート・シロアリ対策・リフォーム。「未来の暮らしを、つくる。」をテーマに、お客様の快適で安心な毎日を、エコで安全な住まいとともにサポートします。',
+  description: descriptionOrganization,
   icons: {
     icon: '/images/website/favicon.png',
   },
@@ -35,8 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: '愛媛県松山市の太陽光・蓄電池・リフォーム｜株式会社アイビーホーム',
-    description:
-      '愛媛県の太陽光・蓄電池・エコキュート・シロアリ対策・リフォーム。「未来の暮らしを、つくる。」をテーマに、お客様の快適で安心な毎日を、エコで安全な住まいとともにサポートします。',
+    description: descriptionOrganization,
     url: 'https://www.ivyho.me/',
     siteName: '株式会社アイビーホーム',
     type: 'website',
