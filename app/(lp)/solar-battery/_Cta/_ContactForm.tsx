@@ -11,6 +11,7 @@ import Turnstile, { type BoundTurnstileObject } from 'react-turnstile'
 import { motion } from '@/app/motion'
 import { cn } from '@/lib/utils'
 
+import { trackLpEvent } from '../_Client/_Analytics'
 import { action } from './action'
 import { type Schema, schema } from './schema'
 import { actionTurnstile } from './turnstile'
@@ -74,6 +75,7 @@ export const _ContactForm = () => {
             if (result.success) {
               reset()
               setSuccess(true)
+              trackLpEvent('generate_lead')
             }
 
             if (!result.success) {
