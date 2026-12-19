@@ -1,24 +1,35 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import Script from 'next/script'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const idMeasurement = 'G-T1GWRYB3MQ'
+const eventsBySection = {
+  works: 'lp_works_view',
+  faq: 'lp_faq_view',
+  contact: 'lp_contact_view',
+} as const
+
+type LpEvent =
+  | 'contact_cta_click'
+  | 'generate_lead'
+  | (typeof eventsBySection)[keyof typeof eventsBySection]
 
 declare global {
   interface Window {
-    gtag?: (
-      command: 'event',
-      name: 'contact_cta_click' | 'generate_lead',
-    ) => void
+    gtag?: (command: 'event', name: LpEvent) => void
   }
 }
 
-export const trackLpEvent = (name: 'contact_cta_click' | 'generate_lead') => {
+export const trackLpEvent = (name: LpEvent) => {
   window.gtag?.('event', name)
 }
 
 export const _Analytics = () => {
+  const pathname = usePathname()
+  const [stateReady, setReady] = useState(false)
+
   useEffect(() => {
     document.addEventListener('click', __onContactClick, true)
 
@@ -27,9 +38,23 @@ export const _Analytics = () => {
     }
   }, [])
 
+  useEffect(() => {
+    if (
+      stateReady &&
+      pathname === '/solar-battery' &&
+      typeof IntersectionObserver !== 'undefined'
+    ) {
+      return __observeSectionViews()
+    }
+  }, [pathname, stateReady])
+
   return (
     <>
-      <Script id="lp-ga4-init" strategy="afterInteractive">
+      <Script
+        id="lp-ga4-init"
+        onReady={() => setReady(true)}
+        strategy="afterInteractive"
+      >
         {`
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
@@ -43,6 +68,35 @@ export const _Analytics = () => {
       />
     </>
   )
+}
+
+const __observeSectionViews = () => {
+  const eventsPending = new Map<Element, LpEvent>()
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const event = eventsPending.get(e.target)
+
+      if (e.isIntersecting && event) {
+        eventsPending.delete(e.target)
+        observer.unobserve(e.target)
+        trackLpEvent(event)
+      }
+    })
+  })
+
+  Object.entries(eventsBySection).forEach(([id, event]) => {
+    const el = document.getElementById(id)
+
+    if (el) {
+      eventsPending.set(el, event)
+      observer.observe(el)
+    }
+  })
+
+  return () => {
+    observer.disconnect()
+    eventsPending.clear()
+  }
 }
 
 const __onContactClick = (event: MouseEvent) => {
