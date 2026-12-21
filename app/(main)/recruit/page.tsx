@@ -7,6 +7,7 @@ import { Hero } from '@/components/Hero'
 import { _RecruitSection } from './_RecruitSection'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/recruit' },
   title: '採用情報',
   description:
     '株式会社アイビーホームの採用情報をご紹介します。私たちと一緒に、お客様の暮らしを支えるサービスを提供しませんか。',

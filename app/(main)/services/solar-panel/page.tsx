@@ -9,6 +9,7 @@ import { Hero } from '@/components/Hero'
 import { _SolarPanel } from './_SolarPanel'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/solar-panel' },
   title: '太陽光パネル',
   description:
     '未来のエネルギーをつくるための安心の選択肢。太陽光発電システムで光熱費を削減し、環境にやさしい暮らしを実現します。',
@@ -60,9 +61,9 @@ export default function SolarPanelPage() {
           __html: serializeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: '太陽光パネル設置サービス',
+            name: '住宅用太陽光パネル設置サービス',
             description:
-              '未来のエネルギーをつくるための安心の選択肢。太陽光発電システムで光熱費を削減し、環境にやさしい暮らしを実現します。',
+              '住宅に太陽光発電システムを設置し、家庭で使う電気の自家発電を支援します。設置後のトラブルやご不明点にも対応します。',
             provider: {
               '@id': idOrganization,
             },
@@ -70,50 +71,9 @@ export default function SolarPanelPage() {
               '@type': 'State',
               name: '愛媛県',
             },
-            serviceType: '太陽光発電システム設置',
+            serviceType: '住宅用太陽光発電システム設置',
             category: 'エネルギー・環境',
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: '太陽光パネルサービス',
-              itemListElement: [
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Product',
-                    name: '住宅用太陽光発電システム',
-                    description: '屋根に設置する太陽光パネルシステム',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: '太陽光パネル設置工事',
-                    description: '専門技術者による安全で確実な設置工事',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'アフターサポート',
-                    description: '設置後のメンテナンスとサポート',
-                  },
-                },
-              ],
-            },
-            additionalProperty: [
-              {
-                '@type': 'PropertyValue',
-                name: '環境効果',
-                value: 'CO2削減、環境保護',
-              },
-              {
-                '@type': 'PropertyValue',
-                name: '経済効果',
-                value: '光熱費削減、売電収入',
-              },
-            ],
+            url: 'https://www.ivyho.me/services/solar-panel',
           }),
         }}
         id="service-solar-panel"

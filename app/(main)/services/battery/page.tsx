@@ -9,6 +9,7 @@ import { Hero } from '@/components/Hero'
 import { _Battery } from './_Battery'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/battery' },
   title: '蓄電池',
   description:
     '電気をためて夜間や緊急時にも活用できる蓄電池システム。停電時にも安心の電力を供給し、光熱費の削減にも貢献します。',
@@ -60,9 +61,9 @@ export default function BatteryPage() {
           __html: serializeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: '蓄電池設置サービス',
+            name: '家庭用蓄電池設置サービス',
             description:
-              '電気をためて夜間や緊急時にも活用できる蓄電池システム。停電時にも安心の電力を供給し、光熱費の削減にも貢献します。',
+              '夜間や停電時に蓄えた電気を活用できる家庭用蓄電池の設置サービスです。設置場所の条件に合わせて導入プランをご提案します。',
             provider: {
               '@id': idOrganization,
             },
@@ -72,48 +73,7 @@ export default function BatteryPage() {
             },
             serviceType: '家庭用蓄電池システム設置',
             category: 'エネルギー・電力',
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: '蓄電池サービス',
-              itemListElement: [
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Product',
-                    name: '家庭用蓄電池システム',
-                    description: '高性能リチウムイオン蓄電池システム',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: '蓄電池設置工事',
-                    description: '専門技術者による安全で確実な設置工事',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'メンテナンスサービス',
-                    description: '定期点検と長期保証サービス',
-                  },
-                },
-              ],
-            },
-            additionalProperty: [
-              {
-                '@type': 'PropertyValue',
-                name: '停電対策',
-                value: '緊急時電力供給、災害対策',
-              },
-              {
-                '@type': 'PropertyValue',
-                name: '経済効果',
-                value: '電気代削減、ピークカット',
-              },
-            ],
+            url: 'https://www.ivyho.me/services/battery',
           }),
         }}
         id="service-battery"

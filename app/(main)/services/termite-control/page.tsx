@@ -9,6 +9,7 @@ import { Hero } from '@/components/Hero'
 import { _TermiteControl } from './_TermiteControl'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/termite-control' },
   title: 'シロアリ駆除',
   description:
     '住宅を食害から守る専門サービス。大切な家の資産価値を守るため、プロの技術でシロアリを徹底駆除します。',

@@ -13,6 +13,7 @@ import { _MessageSection } from './_MessageSection'
 import { _PhilosophySection } from './_PhilosophySection'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/company' },
   title: '会社情報',
   description:
     '愛媛・高知に根ざす株式会社アイビーホームの会社情報です。社名に込めた思い、社長メッセージ、会社概要をご紹介します。',
