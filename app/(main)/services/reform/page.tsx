@@ -9,6 +9,7 @@ import { Hero } from '@/components/Hero'
 import { _Reform } from './_Reform'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services/reform' },
   title: 'リフォーム',
   description:
     'マイホームをリフォームして、これからも長く住み続けられるように。キッチン、バスルーム、内装リフォームなど、お客様のご要望にお応えします。',

@@ -21,11 +21,6 @@ const nextConfig = {
       permanent: true,
       source: '/news/termite-checklist',
     },
-    {
-      destination: '/columns/electricity-price-rise-2025',
-      permanent: true,
-      source: '/news/electricity-price-rise-2025',
-    },
   ],
 }
 

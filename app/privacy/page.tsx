@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { IvyHomeLogo } from '@/components/ui/IvyHomeLogo'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'プライバシーポリシー',
   description: '株式会社アイビーホームのプライバシーポリシーページです。',
 }

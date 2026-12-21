@@ -8,6 +8,7 @@ import { SectionHeader } from '@/components/SectionHeader'
 import { _ServiceCard } from './_ServiceCard'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services' },
   title: '事業内容一覧',
   description:
     '愛媛県にお住まいの方へ、太陽光パネル、蓄電池、エコキュート、リフォームなど、暮らしの安全と安心を守る取り組みをご紹介します。',
