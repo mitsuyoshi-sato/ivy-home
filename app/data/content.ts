@@ -4,6 +4,12 @@ export const nameCookieContentPreview = 'microcms-draft-key'
 
 export type ContentKind = (typeof kindsContent)[number]
 
+export const kindsContentNavigation = [
+  'column',
+  'work',
+  'news',
+] as const satisfies readonly ContentKind[]
+
 export type Content = {
   category: string
   id: string
@@ -86,6 +92,8 @@ export const configContent = {
     subtitle: string
   }
 >
+
+export const pathContentDefault = configContent[kindsContentNavigation[0]].path
 
 export const getContentHref = (content: Pick<Content, 'kind' | 'slug'>) =>
   `${configContent[content.kind].path}/${content.slug}`

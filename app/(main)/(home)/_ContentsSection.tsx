@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
 import type { ContentSummary } from '@/app/data/content'
-import { configContent, getContentHref } from '@/app/data/content'
+import { getContentHref, pathContentDefault } from '@/app/data/content'
 import { SectionHeader } from '@/components/SectionHeader'
 import { Button } from '@/components/ui/Button'
 
@@ -49,7 +49,7 @@ export const _ContentsSection = (props: { contents: ContentSummary[] }) => {
       <div className="wrapper pb-0">
         <SectionHeader
           button={{
-            href: configContent.news.path,
+            href: pathContentDefault,
             text: 'コンテンツ一覧をみる',
             className: 'hidden md:block',
           }}
@@ -135,7 +135,7 @@ export const _ContentsSection = (props: { contents: ContentSummary[] }) => {
           className="wrapper mt-4 flex w-full justify-end py-0 md:hidden"
           style={{ opacity: 0, transform: 'translateY(20px)' }}
         >
-          <Link href="/news">
+          <Link href={pathContentDefault}>
             <Button icon={ArrowRightIcon} iconPosition="right">
               コンテンツ一覧をみる
             </Button>
