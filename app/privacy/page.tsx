@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+
 import { IvyHomeLogo } from '@/components/ui/IvyHomeLogo'
 
 export const metadata: Metadata = {
@@ -61,7 +62,33 @@ export default function PrivacyPolicyPage() {
 
           <section className="mt-6">
             <h2 className="text-base font-semibold text-gray-900">
-              5. お問い合わせ
+              5. Microsoft Clarityによる行動分析
+            </h2>
+            <p className="mt-2 text-base text-gray-600">
+              当社は、ウェブサイトの利用状況を把握し、サービスを改善するため、Microsoft
+              Corporationが提供する「Microsoft
+              Clarity」を利用しています。Microsoft
+              Clarityでは、閲覧したページ、クリック、スクロール等の操作情報を収集し、セッション記録やヒートマップとして分析します。お問い合わせ欄の入力内容はマスクし、記録されないよう設定しています。
+            </p>
+            <p className="mt-2 text-base text-gray-600">
+              当社ウェブサイトでは、Microsoft
+              ClarityのCookieを使用しない設定としており、当社からMicrosoft
+              ClarityへCookie利用への同意を付与することはありません。収集された情報は、Microsoftの
+              <a
+                className="underline underline-offset-4"
+                href="https://privacy.microsoft.com/ja-jp/privacystatement"
+                rel="noreferrer"
+                target="_blank"
+              >
+                プライバシーステートメント
+              </a>
+              に基づいて取り扱われます。
+            </p>
+          </section>
+
+          <section className="mt-6">
+            <h2 className="text-base font-semibold text-gray-900">
+              6. お問い合わせ
             </h2>
             <p className="mt-2 text-base text-gray-600">
               個人情報の取り扱いに関するお問い合わせは、以下までご連絡ください。
