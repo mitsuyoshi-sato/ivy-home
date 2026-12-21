@@ -2,7 +2,11 @@ import '../globals.css'
 
 import Link from 'next/link'
 
-import { configContent } from '@/app/data/content'
+import {
+  configContent,
+  kindsContentNavigation,
+  pathContentDefault,
+} from '@/app/data/content'
 import { cn } from '@/lib/utils'
 
 import _OpeningAnimation from '../(layout)/_OpeningAnimation'
@@ -40,26 +44,16 @@ const MainLayout = (props: { children: React.ReactNode }) => {
       ],
     },
     {
-      href: configContent.news.path,
+      href: pathContentDefault,
       label: 'コンテンツ',
-      matches: [configContent.column.path, configContent.work.path],
-      subs: [
-        {
-          href: configContent.news.path,
-          label: configContent.news.label,
-          icon: 'newspaper',
-        },
-        {
-          href: configContent.column.path,
-          label: configContent.column.label,
-          icon: 'lightbulb',
-        },
-        {
-          href: configContent.work.path,
-          label: configContent.work.label,
-          icon: 'briefcase',
-        },
-      ],
+      matches: kindsContentNavigation
+        .slice(1)
+        .map((k) => configContent[k].path),
+      subs: kindsContentNavigation.map((k) => ({
+        href: configContent[k].path,
+        label: configContent[k].label,
+        icon: k === 'news' ? 'newspaper' : configContent[k].icon,
+      })),
     },
     {
       href: '/recruit',
