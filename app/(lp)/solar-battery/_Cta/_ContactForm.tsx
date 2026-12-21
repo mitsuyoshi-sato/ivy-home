@@ -63,6 +63,7 @@ export const _ContactForm = () => {
 
   return (
     <form
+      data-clarity-mask="true"
       noValidate
       onSubmit={handleSubmit(async (data) => {
         clearErrors('root')
