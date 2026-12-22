@@ -29,7 +29,11 @@ export const metadata: Metadata = {
   },
   description: descriptionOrganization,
   icons: {
-    icon: '/images/website/favicon.png',
+    icon: {
+      sizes: '96x96',
+      type: 'image/png',
+      url: '/images/website/favicon-96.png',
+    },
   },
   other: {
     'facebook-domain-verification': '7asc08j725wnczc3ibhszzugzeynr3',
