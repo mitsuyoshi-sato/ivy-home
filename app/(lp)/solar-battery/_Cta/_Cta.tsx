@@ -1,10 +1,9 @@
 import { Phone } from 'lucide-react'
 
 import { _RevealItems } from '../components/_RevealItems'
-
 import { _ContactForm } from './_ContactForm'
 
-export const _Cta = () => {
+export const _Cta = (props: { isShikoku: boolean }) => {
   return (
     <section
       id="contact"
@@ -31,7 +30,7 @@ export const _Cta = () => {
                 は必須項目です
               </p>
             </div>
-            <_ContactForm />
+            <_ContactForm isShikoku={props.isShikoku} />
             <div className="mt-8 border-t border-[#e5e7e1] pt-7">
               <p className="mb-4 text-xs font-semibold tracking-[0.08em] text-dark4">
                 お電話でのご相談はこちら

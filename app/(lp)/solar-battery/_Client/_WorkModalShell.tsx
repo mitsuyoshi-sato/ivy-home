@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import Link from 'next/link'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -14,10 +14,12 @@ import {
   DrawerTitle,
 } from '@/components/ui/drawer'
 
+import { areaShikoku, getLpHref } from '../area'
 import { data } from '../works'
 
 export const _WorkModalShell = (props: { children: ReactNode }) => {
   const router = useRouter()
+  const isShikoku = useSearchParams().get('area') === areaShikoku
   const params = useParams<{ slug: string }>()
   const refDialog = useRef<HTMLDialogElement>(null)
   const refClosing = useRef(false)
@@ -138,6 +140,7 @@ export const _WorkModalShell = (props: { children: ReactNode }) => {
             >
               <__Content
                 itemNext={data[indexItem + 1] ?? null}
+                isShikoku={isShikoku}
                 itemPrevious={data[indexItem - 1] ?? null}
                 onClose={onClose}
               >
@@ -169,6 +172,7 @@ export const _WorkModalShell = (props: { children: ReactNode }) => {
           >
             <__Content
               itemNext={data[indexItem + 1] ?? null}
+              isShikoku={isShikoku}
               itemPrevious={data[indexItem - 1] ?? null}
               onClose={onClose}
             >
@@ -183,6 +187,7 @@ export const _WorkModalShell = (props: { children: ReactNode }) => {
 
 const __Content = (props: {
   children: ReactNode
+  isShikoku: boolean
   itemNext: { slug: string; title: string } | null
   itemPrevious: { slug: string; title: string } | null
   onClose: () => void
@@ -207,7 +212,10 @@ const __Content = (props: {
             <Link
               aria-label={`前の施工事例：${props.itemPrevious.title}`}
               className="group inline-flex min-h-11 max-w-sm items-center gap-3 text-ivy8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy8"
-              href={`/solar-battery/works/${props.itemPrevious.slug}`}
+              href={getLpHref(
+                props.isShikoku,
+                `/solar-battery/works/${props.itemPrevious.slug}`,
+              )}
               replace
               scroll={false}
             >
@@ -229,7 +237,10 @@ const __Content = (props: {
             <Link
               aria-label={`次の施工事例：${props.itemNext.title}`}
               className="group ml-auto inline-flex min-h-11 max-w-sm items-center gap-3 text-right text-ivy8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy8 sm:col-start-2"
-              href={`/solar-battery/works/${props.itemNext.slug}`}
+              href={getLpHref(
+                props.isShikoku,
+                `/solar-battery/works/${props.itemNext.slug}`,
+              )}
               replace
               scroll={false}
             >

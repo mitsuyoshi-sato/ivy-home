@@ -16,7 +16,7 @@ import { action } from './action'
 import { type Schema, schema } from './schema'
 import { actionTurnstile } from './turnstile'
 
-export const _ContactForm = () => {
+export const _ContactForm = (props: { isShikoku: boolean }) => {
   const refSuccess = useRef<HTMLParagraphElement | null>(null)
   const refTurnstile = useRef<BoundTurnstileObject | null>(null)
   const [stateSuccess, setSuccess] = useState(false)
@@ -52,7 +52,7 @@ export const _ContactForm = () => {
       contactMethod: 'phone',
       phone: '',
       email: '',
-      area: 'ehime',
+      ...(!props.isShikoku && { area: 'ehime' }),
       city: '',
       consultationType: 'solar',
       message: '',
@@ -124,7 +124,7 @@ export const _ContactForm = () => {
               aria-required="true"
               autoComplete="name"
               className={cn(__style.input, errors.name && __style.inputError)}
-              placeholder="山田　太郎"
+              placeholder="電気　貯太郎"
               type="text"
               {...register('name')}
             />
@@ -254,7 +254,7 @@ export const _ContactForm = () => {
               <__RequiredMark />
             </legend>
             <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-2">
-              {__optionsArea.map((o) => (
+              {__getOptionsArea(props.isShikoku).map((o) => (
                 <__RadioOption
                   key={o.value}
                   id={`contact-area-${o.value}`}
@@ -283,7 +283,7 @@ export const _ContactForm = () => {
                 aria-invalid={!!errors.city}
                 autoComplete="address-level2"
                 className={cn(__style.input, errors.city && __style.inputError)}
-                placeholder="松山市"
+                placeholder={props.isShikoku ? 'お住まいの市区町村' : '松山市'}
                 type="text"
                 {...register('city')}
               />
@@ -313,7 +313,7 @@ export const _ContactForm = () => {
               'min-h-36 py-4 leading-7',
               errors.message && __style.inputError,
             )}
-            placeholder="例）他社で取った蓄電池の見積もりが〇〇万円でした。内容に見合う金額か相談したいです。"
+            placeholder="例）蓄電池の見積もりを取りたいです。"
             {...register('message')}
           />
           <__ErrorMessage
@@ -483,11 +483,17 @@ const __optionsContactMethod = [
   { label: 'メール', value: 'email' },
 ] as const
 
-const __optionsArea = [
+const __getOptionsArea = (isShikoku: boolean) => [
   { label: '愛媛県', value: 'ehime' },
   { label: '高知県', value: 'kochi' },
+  ...(isShikoku
+    ? [
+        { label: '香川県', value: 'kagawa' },
+        { label: '徳島県', value: 'tokushima' },
+      ]
+    : []),
   { label: 'その他', value: 'other' },
-] as const
+]
 
 const __optionsConsultation = [
   { label: '太陽光', value: 'solar' },
