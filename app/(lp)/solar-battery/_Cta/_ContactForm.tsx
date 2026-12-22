@@ -124,7 +124,7 @@ export const _ContactForm = (props: { isShikoku: boolean }) => {
               aria-required="true"
               autoComplete="name"
               className={cn(__style.input, errors.name && __style.inputError)}
-              placeholder="山田　太郎"
+              placeholder="電気　貯太郎"
               type="text"
               {...register('name')}
             />
