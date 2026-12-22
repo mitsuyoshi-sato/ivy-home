@@ -52,7 +52,7 @@ export const _ContactForm = (props: { isShikoku: boolean }) => {
       contactMethod: 'phone',
       phone: '',
       email: '',
-      ...(!props.isShikoku && { area: 'ehime' }),
+      area: 'ehime',
       city: '',
       consultationType: 'solar',
       message: '',
