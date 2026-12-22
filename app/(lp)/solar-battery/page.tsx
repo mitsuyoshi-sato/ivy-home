@@ -8,6 +8,8 @@ import { _Hero } from './_Hero/_Hero'
 import { _InstallationFlow } from './_InstallationFlow/_InstallationFlow'
 import { _Reasons } from './_Reasons'
 import { _Works } from './_Works'
+import type { AreaSearchParams } from './area'
+import { areaShikoku } from './area'
 
 const title =
   '太陽光・蓄電池なら愛媛県松山市のアイビーホーム｜無料シミュレーション受付中'
@@ -34,17 +36,19 @@ export const metadata: Metadata = {
   title: { absolute: title },
 }
 
-const Page = () => {
+const Page = async (props: { searchParams: AreaSearchParams }) => {
+  const isShikoku = (await props.searchParams).area === areaShikoku
+
   return (
     <>
-      <_Hero />
-      <_Benefits />
+      <_Hero isShikoku={isShikoku} />
+      <_Benefits isShikoku={isShikoku} />
       <_EnergySteps />
-      <_Works />
+      <_Works isShikoku={isShikoku} />
       <_Reasons />
       <_InstallationFlow />
       <_Faq />
-      <_Cta />
+      <_Cta isShikoku={isShikoku} />
     </>
   )
 }

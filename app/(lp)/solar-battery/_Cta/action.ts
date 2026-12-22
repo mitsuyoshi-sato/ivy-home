@@ -131,8 +131,10 @@ ${result.data.message || '未入力'}`,
 const __label = {
   area: {
     ehime: '愛媛県',
+    kagawa: '香川県',
     kochi: '高知県',
     other: 'その他',
+    tokushima: '徳島県',
   },
   consultation: {
     battery: '蓄電池',

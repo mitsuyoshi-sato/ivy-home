@@ -1,10 +1,11 @@
 import { ArrowRight, Image as ImageIcon } from 'lucide-react'
 import Link from 'next/link'
 
+import { getLpHref } from './area'
 import { _RevealItems } from './components/_RevealItems'
 import { data, isWorksPublished } from './works'
 
-export const _Works = () => {
+export const _Works = (props: { isShikoku: boolean }) => {
   return (
     <section
       id="works"
@@ -94,7 +95,10 @@ export const _Works = () => {
                     <Link
                       aria-label={`${w.title}の詳細を見る`}
                       className="group inline-flex min-h-11 items-center justify-center rounded-full border border-ivy8 px-5 py-2 text-xs font-semibold text-ivy8 transition-colors hover:bg-ivy8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy8 sm:px-7 sm:text-sm"
-                      href={`/solar-battery/works/${w.slug}`}
+                      href={getLpHref(
+                        props.isShikoku,
+                        `/solar-battery/works/${w.slug}`,
+                      )}
                       scroll={false}
                     >
                       詳細を見る

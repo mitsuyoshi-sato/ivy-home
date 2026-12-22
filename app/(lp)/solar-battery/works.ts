@@ -53,7 +53,7 @@ export const data: readonly Work[] = [
       customer: 'K様',
       age: '50代',
       family: '2人家族',
-      area: '愛媛県伊予市',
+      area: '高知県・四万十市',
       solar: null,
       battery: '家庭用蓄電池 5.5kWh',
     },

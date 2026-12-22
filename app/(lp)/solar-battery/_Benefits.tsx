@@ -9,7 +9,7 @@ import {
 
 import { _RevealItems } from './components/_RevealItems'
 
-export const _Benefits = () => {
+export const _Benefits = (props: { isShikoku: boolean }) => {
   return (
     <>
       <section
@@ -17,7 +17,7 @@ export const _Benefits = () => {
         className="mx-auto w-full max-w-[1600px] bg-[linear-gradient(110deg,#091b13_0%,#11271c_52%,#0b1e15_100%)] text-white"
       >
         <div className="mx-auto grid w-full max-w-[1240px] px-5 sm:px-8 lg:grid-cols-3 lg:px-10">
-          {__itemsTrust.map((i) => (
+          {__getItemsTrust(props.isShikoku).map((i) => (
             <div
               key={i.label}
               className="relative flex min-h-36 flex-col items-center justify-center border-b border-white/15 px-5 py-6 text-center last:border-b-0 lg:min-h-[158px] lg:border-b-0 lg:after:absolute lg:after:right-0 lg:after:top-1/2 lg:after:h-16 lg:after:w-px lg:after:-translate-y-1/2 lg:after:bg-white/20 lg:last:after:hidden"
@@ -150,7 +150,7 @@ export const _Benefits = () => {
   )
 }
 
-const __itemsTrust = [
+const __getItemsTrust = (isShikoku: boolean) => [
   {
     icon: HandCoins,
     classValue: 'text-[34px] leading-none sm:text-[38px]',
@@ -163,11 +163,13 @@ const __itemsTrust = [
   {
     icon: MapPin,
     classValue: 'text-[27px] leading-none sm:text-[30px]',
-    label: '対応エリア',
-    note: '四国エリアもご相談可能',
+    label: isShikoku ? 'ご相談エリア' : '対応エリア',
+    note: isShikoku
+      ? '愛媛本社・高知支店からお伺いします'
+      : '四国エリアもご相談可能',
     prefix: '',
     suffix: '',
-    value: '愛媛県・高知県',
+    value: isShikoku ? '四国4県' : '愛媛県・高知県',
   },
   {
     icon: ShieldCheck,
@@ -178,7 +180,7 @@ const __itemsTrust = [
     suffix: '年保証',
     value: '35',
   },
-] as const
+]
 
 const __itemsBenefit = [
   '電気を自宅でつくるから、電気代が大幅に削減',

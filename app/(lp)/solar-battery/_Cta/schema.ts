@@ -18,7 +18,7 @@ export const schema = z
       .regex(/^\d{10,11}$/, '電話番号は10〜11桁の数字で入力してください')
       .or(z.literal(''))
       .default(''),
-    area: z.enum(['ehime', 'kochi', 'other']),
+    area: z.enum(['ehime', 'kochi', 'kagawa', 'tokushima', 'other']),
     city: z.string().max(50, '50文字以内で入力してください'),
     consultationType: z.enum(['solar', 'battery', 'both', 'other']),
     message: z.string().max(500, '500文字以内で入力してください'),

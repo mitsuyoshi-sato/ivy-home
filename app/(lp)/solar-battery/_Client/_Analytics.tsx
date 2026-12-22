@@ -123,7 +123,9 @@ const __observeSectionViews = () => {
 const __onContactClick = (event: MouseEvent) => {
   if (
     event.target instanceof Element &&
-    event.target.closest('a[href="#contact"], a[href="/solar-battery#contact"]')
+    event.target.closest(
+      'a[href="#contact"], a[href="/solar-battery#contact"], a[href="/solar-battery?area=shikoku#contact"]',
+    )
   ) {
     trackLpEvent('contact_cta_click')
   }
