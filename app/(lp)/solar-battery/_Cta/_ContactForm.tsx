@@ -313,7 +313,7 @@ export const _ContactForm = (props: { isShikoku: boolean }) => {
               'min-h-36 py-4 leading-7',
               errors.message && __style.inputError,
             )}
-            placeholder="例）他社で取った蓄電池の見積もりが〇〇万円でした。内容に見合う金額か相談したいです。"
+            placeholder="例）蓄電池の見積もりを取りたいです。"
             {...register('message')}
           />
           <__ErrorMessage
