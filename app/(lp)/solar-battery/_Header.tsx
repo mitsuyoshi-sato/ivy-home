@@ -1,6 +1,7 @@
 'use client'
 
 import { Menu, X } from 'lucide-react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
@@ -170,13 +171,13 @@ export const _Header = () => {
             className="hidden items-center gap-5 xl:flex 2xl:gap-7"
           >
             {itemsNavigation.map((n) => (
-              <a
+              <Link
                 key={n.href}
                 className="whitespace-nowrap rounded-sm text-[11px] font-semibold tracking-[0.02em] text-dark8 transition-colors hover:text-ivy6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6 2xl:text-xs"
                 href={n.href}
               >
                 {n.label}
-              </a>
+              </Link>
             ))}
             <a
               className="backdrop-blur-xs whitespace-nowrap rounded-md border border-ivy8 bg-ivy8/90 px-5 py-4 text-[11px] font-semibold tracking-[0.02em] text-white shadow-sm transition-colors hover:bg-ivy8/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6 2xl:px-6 2xl:text-xs"
@@ -214,14 +215,14 @@ export const _Header = () => {
           >
             <div className="flex flex-col divide-y divide-gray-200">
               {itemsNavigation.map((n) => (
-                <a
+                <Link
                   key={n.href}
                   className="py-4 text-sm font-semibold text-dark8 transition-colors hover:text-ivy6 focus-visible:text-ivy6 focus-visible:outline-none"
                   href={n.href}
                   onClick={onMenuClose}
                 >
                   {n.label}
-                </a>
+                </Link>
               ))}
             </div>
             <a

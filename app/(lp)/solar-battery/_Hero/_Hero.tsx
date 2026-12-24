@@ -1,4 +1,5 @@
 import { ArrowRight, Calculator, Images } from 'lucide-react'
+import Link from 'next/link'
 
 import styles from './_Hero.module.css'
 import { _HeroImage } from './_HeroImage'
@@ -52,7 +53,7 @@ export const _Hero = (props: { isShikoku: boolean }) => {
               className="ml-2 size-4 transition-transform group-hover:translate-x-1"
             />
           </a>
-          <a
+          <Link
             className="group inline-flex min-h-14 items-center justify-center whitespace-nowrap rounded-md border border-gray-200 bg-white/90 px-4 py-3 text-xs font-bold text-dark8 shadow-lg transition-colors hover:border-ivy7 hover:text-ivy7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivy6 sm:flex-1"
             href="#works"
           >
@@ -62,7 +63,7 @@ export const _Hero = (props: { isShikoku: boolean }) => {
               aria-hidden="true"
               className="ml-2 size-4 transition-transform group-hover:translate-x-1"
             />
-          </a>
+          </Link>
         </div>
       </div>
       <_HeroImage />
